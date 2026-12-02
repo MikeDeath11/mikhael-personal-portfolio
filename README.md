@@ -15,3 +15,6 @@ Open `index.html` in a web browser.
 - Aromae is intentionally labeled **In development**.
 - Replace the MPG initials avatar with a real profile photo if desired.
 - Add an email/contact method only after deciding which public contact details to share.
+
+## Profile photo
+The profile image is stored at `assets/profile.webp`. Keep the `assets` folder alongside `index.html` when uploading to GitHub Pages.
