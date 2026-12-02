@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi Mikhael Prawira Gunawan, fresh graduate Teknik Informatika.">
+  <title>Mikhael Prawira Gunawan | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #111a2e; --panel2: #151f35; --text: #edf2fb;
+      --muted: #a7b3c8; --accent: #82aaff; --accent2: #9be7d8; --line: rgba(255,255,255,.10);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .04em; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { padding: 100px 0 86px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 50px; align-items: center; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 800; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.06; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 660px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: .92rem; border: 1px solid var(--line); }
+    .btn.primary { background: var(--accent); color: #081020; border-color: var(--accent); }
+    .profile-card { background: linear-gradient(145deg, #172542, #10182b); border: 1px solid var(--line); border-radius: 28px; padding: 30px; text-align: center; box-shadow: 0 25px 70px rgba(0,0,0,.25); }
+    .avatar { width: 148px; height: 148px; margin: 4px auto 18px; border-radius: 50%; display: grid; place-items: center; font-size: 2.7rem; font-weight: 800; color: #081020; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .profile-card p { color: var(--muted); margin: 4px 0; font-size: .92rem; }
+    section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 28px; }
+    .section-head small { color: var(--accent2); text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    h2 { margin: 6px 0 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.035em; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .card p { color: var(--muted); margin: 8px 0 0; }
+    .facts { display: grid; gap: 12px; }
+    .fact { display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .fact span:first-child { color: var(--muted); }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { padding: 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; }
+    .skill small { display: block; color: var(--muted); font-weight: 400; margin-top: 3px; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 25px; display: flex; flex-direction: column; min-height: 250px; }
+    .project .number { color: var(--accent2); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
+    .project h3 { margin: 9px 0 4px; font-size: 1.25rem; }
+    .project p { color: var(--muted); margin: 8px 0 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { color: var(--accent); background: rgba(130,170,255,.09); border: 1px solid rgba(130,170,255,.18); padding: 4px 9px; border-radius: 999px; font-size: .75rem; }
+    .project a { color: var(--accent2); font-weight: 700; margin-top: 16px; font-size: .9rem; }
+    .status { display: inline-block; font-size: .72rem; color: #f3cf8b; border: 1px solid rgba(243,207,139,.3); border-radius: 999px; padding: 3px 9px; margin-top: 5px; width: fit-content; }
+    .education { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
+    .education p { color: var(--muted); margin: 5px 0; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; gap: 30px; }
+      .profile-card { max-width: 380px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: 1fr; }
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      .navlinks { gap: 14px; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">MIKHAEL<span>.</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Personal Portfolio · Informatics</div>
+      <h1>Hi, I'm<br><span>Mikhael Prawira Gunawan.</span></h1>
+      <p class="lead">Fresh graduate in Informatics with an interest in web development and data. I enjoy learning how to build useful applications, work with databases, and solve problems through technology.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn" href="https://github.com/MikeDeath11" target="_blank" rel="noopener">Visit GitHub ↗</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="avatar">MPG</div>
+      <strong>Mikhael Prawira Gunawan</strong>
+      <p>Informatics Graduate · 2026</p>
+      <p>Tangerang, Indonesia</p>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><small>01 / About me</small><h2>A little about me</h2></div>
+      <div class="about-grid">
+        <div class="card">
+          <p>I am an Informatics graduate from Universitas Buddhi Dharma. Through academic assignments and personal projects, I have gained experience with web application development, database operations, and data analysis fundamentals.</p>
+          <p>I am currently building my practical skills through projects and independent learning. I value clear implementation, maintainable code, and being honest about what I have completed and what is still in progress.</p>
+        </div>
+        <div class="card facts">
+          <div class="fact"><span>Education</span><strong>Informatics</strong></div>
+          <div class="fact"><span>University</span><strong>Universitas Buddhi Dharma</strong></div>
+          <div class="fact"><span>Graduation</span><strong>2026</strong></div>
+          <div class="fact"><span>Location</span><strong>Tangerang, Indonesia</strong></div>
+          <div class="fact"><span>Focus</span><strong>Web &amp; Data</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><small>02 / Skills</small><h2>Tools &amp; technologies</h2></div>
+      <div class="skills">
+        <div class="skill">PHP<small>Web programming</small></div>
+        <div class="skill">Laravel<small>PHP framework</small></div>
+        <div class="skill">JavaScript<small>Web interaction</small></div>
+        <div class="skill">HTML &amp; CSS<small>Web structure &amp; styling</small></div>
+        <div class="skill">MySQL<small>Relational database</small></div>
+        <div class="skill">Python<small>Data processing</small></div>
+        <div class="skill">SQL<small>Query &amp; data retrieval</small></div>
+        <div class="skill">Git &amp; GitHub<small>Version control</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><small>03 / Selected work</small><h2>Projects I've worked on</h2></div>
+      <div class="projects">
+        <article class="project">
+          <div class="number">PROJECT 01</div><h3>Product Management Web Application</h3>
+          <p>A Laravel-based product management application developed for a technical assessment. Features include product listing, create, edit, delete, validation, and MySQL integration.</p>
+          <div class="tags"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CRUD</span></div>
+          <a href="https://github.com/MikeDeath11/technical-test-web" target="_blank" rel="noopener">View source code ↗</a>
+        </article>
+        <article class="project">
+          <div class="number">PROJECT 02</div><h3>Aromae — Perfume Store</h3>
+          <span class="status">In development</span>
+          <p>A personal project to develop a minimalist online perfume store. Planned features include a perfume catalog, product management (CRUD), and an order flow connected to WhatsApp.</p>
+          <div class="tags"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+        </article>
+        <article class="project">
+          <div class="number">PROJECT 03 · FINAL PROJECT</div><h3>Customer Review Sentiment Classification</h3>
+          <p>An academic project classifying e-commerce customer reviews into positive, neutral, and negative sentiment using text preprocessing, TF-IDF, and Multinomial Naïve Bayes.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">Naïve Bayes</span><span class="tag">Text Mining</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><small>04 / Education</small><h2>Academic background</h2></div>
+      <div class="card education">
+        <strong>Universitas Buddhi Dharma</strong>
+        <p>Bachelor-level education · Informatics</p>
+        <p>2022 – 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head"><small>05 / Contact</small><h2>Let's connect</h2></div>
+      <div class="card contact-box">
+        <div><strong>Interested in my work?</strong><p style="color:var(--muted);margin:5px 0 0">You can explore my repositories and project source code on GitHub.</p></div>
+        <a class="btn primary" href="https://github.com/MikeDeath11" target="_blank" rel="noopener">GitHub Profile ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Mikhael Prawira Gunawan. Built as a personal portfolio.</div></footer>
+</body>
+</html>
